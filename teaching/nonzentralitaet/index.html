@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonzentralitätsparameter – interaktiv</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #1d2332; background: #fcfcfe }
+*, *::before, *::after { box-sizing: border-box }
+body { max-width: 62rem; margin: 0 auto; padding: 1.25rem clamp(1rem, 4vw, 2rem) 2rem; line-height: 1.55 }
+header { padding-bottom: .85rem; border-bottom: 1px solid #d7dfee; margin-bottom: 1.35rem }
+a { color: #304da0; text-underline-offset: .22em; font-weight: 650 }
+h1 { font-size: clamp(1.7rem, 5vw, 2.45rem); line-height: 1.16; margin: .75rem 0 0 }
+label { display: flex; justify-content: space-between; gap: .15rem 1rem; flex-wrap: wrap; margin-top: .9rem }
+input[type=range] { width: 100%; margin-inline: 0; min-height: 1.7rem; accent-color: #304da0 }
+:focus-visible { outline: 2px solid #304da0; outline-offset: 3px }
+button { font: inherit; padding: .48rem .8rem; border: 1px solid #b2bed8; background: #fff; color: #1d2332; border-radius: .35rem; cursor: pointer }
+button.active { background: #304da0; color: white; border-color: #304da0 }
+#result { display: flex; gap: .4rem 1.15rem; flex-wrap: wrap; margin: .85rem 0; padding: .8rem; background: #eef2fa; border-radius: .45rem }
+#result b { font-variant-numeric: tabular-nums }
+.row, .row > div { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center }
+.row { justify-content: space-between; margin-block: 1rem }
+.plot-scroll { overflow-x: auto; border: 1px solid #d7dfee; border-radius: .45rem; background: white }
+svg { display: block; width: 100%; height: auto; min-width: 41rem }
+.plot-hint { display: none; margin: .45rem 0; color: #4b556a; font-size: .9rem }
+#explain { margin-bottom: .7rem }
+small { color: #4b556a; font-size: .91rem }
+@media (max-width: 45rem) { .plot-hint { display: block } }
+</style>
+</head>
+<body>
+<header>
+  <a href="../../#teaching">Zurück zur Lehre</a>
+  <h1>Die nonzentrale Verteilung</h1>
+</header>
+<main>
+
+<label for="d">Populationseffekt Ω² <b id="dv"></b></label>
+<input id="d" type="range" min="0" max="0.4" step="0.01" value="0.10">
+<label for="n">Gesamtstichprobengröße N = n₁ + n₂ <b id="nv"></b></label>
+<input id="n" type="range" min="8" max="400" step="2" value="20">
+
+<div id="result"></div>
+
+<div class="row">
+  <div>
+    <button type="button" id="raw" class="active" aria-pressed="true">Mittelwertsdifferenzen</button>
+    <button type="button" id="std" aria-pressed="false">t-Einheiten (√λ)</button>
+  </div>
+  <button type="button" id="play">▶ N vergrößern</button>
+</div>
+
+<div class="plot-scroll" role="region" aria-label="Diagramm" tabindex="0">
+  <svg id="plot" viewBox="0 0 900 400" role="img" aria-label="Zentrale und nonzentrale Verteilung"></svg>
+</div>
+<p class="plot-hint">Diagramm bei Bedarf seitlich scrollen.</p>
+<p id="explain"></p>
+<small>Schematische Normalapproximation (nicht exakte nonzentrale t-Verteilungen), einseitiger Test mit α = .05.
+Zwei unabhängige, gleich große Gruppen mit gleicher Populationsstreuung σ = 10.
+Φ² = Ω² / (1 − Ω²); δ = 2 · √Φ²; μ₁ − μ₂ = δ · σ; λ = Φ² · N; √λ = δ · √N / 2.</small>
+
+</main>
+<script>
+let mode='raw', timer=null;
+const $=id=>document.getElementById(id);
+const Z=1.6449, SIG=10, PK=1/Math.sqrt(2*Math.PI);
+function cdf(z){const t=1/(1+.2316419*Math.abs(z)),p=t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));const c=1-PK*Math.exp(-z*z/2)*p;return z>=0?c:1-c}
+function draw(){
+  const o=+$('d').value,n=+$('n').value,phi2=o/(1-o),del=2*Math.sqrt(phi2),lam=phi2*n,sl=Math.sqrt(lam);
+  const se=2*SIG/Math.sqrt(n), raw=mode==='raw';
+  const mu=raw?SIG*del:sl, sd=raw?se:1, crit=Z*sd, min=raw?-24:-4, max=raw?30:19;
+  const power=cdf(sl-Z), beta=1-power;
+  const pct=x=>{x*=100;return (x>99&&x<100||x>0&&x<1)?x.toFixed(1):x.toFixed(0)};
+  $('dv').textContent=o.toFixed(2)+'  (Φ² = '+phi2.toFixed(3)+',  δ = '+del.toFixed(2)+')';
+  $('nv').textContent=n+' ('+n/2+' pro Gruppe)';
+  $('result').innerHTML=
+    '<span>Standardfehler <b>'+se.toFixed(2)+'</b></span>'+
+    '<span>λ = Φ² · N = <b>'+lam.toFixed(2)+'</b></span>'+
+    '<span>√λ = <b>'+sl.toFixed(2)+'</b></span>'+
+    '<span style="color:#1346cc">Teststärke 1 − β = <b>'+pct(power)+' %</b></span>';
+  const X=v=>45+(v-min)/(max-min)*810, Y=f=>310-f/PK*225;
+  const dens=(v,m)=>Math.exp(-.5*((v-m)/sd)**2)/sd*PK;
+  const N=800, pts=(m,a,b)=>{let s=[];for(let i=0;i<=N;i++){const v=a+(b-a)*i/N;s.push(X(v).toFixed(1)+','+Y(dens(v,m)).toFixed(1))}return s};
+  const area=(m,a,b,col,op)=>{a=Math.max(a,min);b=Math.min(b,max);if(b<=a)return'';return `<polygon points="${X(a)},310 ${pts(m,a,b).join(' ')} ${X(b)},310" fill="${col}" fill-opacity="${op}"/>`};
+  const line=(m,col)=>`<polyline points="${pts(m,min,max).join(' ')}" fill="none" stroke="${col}" stroke-width="3"/>`;
+  let ticks='';for(let v=raw?-20:-4;v<=max;v+=raw?5:2){ticks+=`<line x1="${X(v)}" x2="${X(v)}" y1="310" y2="317" stroke="#222"/><text x="${X(v)}" y="337" text-anchor="middle" font-size="15">${v}</text>`}
+  const p=X(0),q=X(mu),c=X(crit);
+  $('plot').innerHTML=
+    area(mu,min,crit,'#1346cc',.12)+area(mu,crit,max,'#1346cc',.30)+area(0,crit,max,'#d71920',.45)+
+    `<line x1="45" x2="855" y1="310" y2="310" stroke="#333"/>${ticks}`+
+    line(0,'#d71920')+line(mu,'#1346cc')+
+    `<line x1="${c}" x2="${c}" y1="70" y2="310" stroke="#5a3200" stroke-width="3"/>`+
+    `<text x="${c+6}" y="84" font-size="15" fill="#5a3200">Signifikanzgrenze (α = .05)</text>`+
+    `<line x1="${p}" x2="${p}" y1="105" y2="310" stroke="#d71920" stroke-dasharray="5 5"/>`+
+    `<line x1="${q}" x2="${q}" y1="105" y2="310" stroke="#1346cc" stroke-dasharray="5 5"/>`+
+    `<line x1="${p}" x2="${q}" y1="62" y2="62" stroke="#222" stroke-width="2"/>`+
+    `<text x="${(p+q)/2}" y="50" text-anchor="middle" font-size="19">${raw?'μ₁ − μ₂ = '+mu.toFixed(1):'√λ = '+sl.toFixed(2)}</text>`+
+    `<text x="45" y="22" fill="#d71920" font-weight="bold">Zentral (H₀)</text>`+
+    `<text x="855" y="22" text-anchor="end" fill="#1346cc" font-weight="bold">Nonzentral (Effekt Ω² unter H₁)</text>`+
+    `<rect x="45" y="360" width="16" height="12" fill="#1346cc" fill-opacity=".3"/><text x="67" y="371" font-size="15">1 − β (Teststärke)</text>`+
+    `<rect x="215" y="360" width="16" height="12" fill="#1346cc" fill-opacity=".12"/><text x="237" y="371" font-size="15">β = ${pct(beta)} %</text>`+
+    `<rect x="340" y="360" width="16" height="12" fill="#d71920" fill-opacity=".45"/><text x="362" y="371" font-size="15">α</text>`+
+    `<text x="855" y="371" text-anchor="end" font-size="16">${raw?'Mittelwertsdifferenz x̄₁ − x̄₂':'t-Wert (Normalapproximation)'}</text>`;
+  $('explain').textContent=raw
+    ?'Der Abstand μ₁ − μ₂ hängt nur vom Effekt ab und bleibt bei wachsendem N gleich. Der Standardfehler sinkt aber mit √N: Beide Verteilungen werden schmaler und höher (Fläche bleibt 1). Sie überlappen weniger, β sinkt und die Teststärke steigt.'
+    :'In t-Einheiten wird durch den Standardfehler geteilt: Die Kurven behalten ihre Breite, dafür wächst der Abstand √λ = √(Φ² · N) mit N. Es ist dasselbe Ergebnis wie in der Ansicht „Mittelwertsdifferenzen", nur in einem anderen Maßstab.';
+  $('raw').className=raw?'active':'';$('std').className=raw?'':'active';
+  $('raw').setAttribute('aria-pressed',String(raw));
+  $('std').setAttribute('aria-pressed',String(!raw));
+}
+$('d').oninput=$('n').oninput=draw;
+$('raw').onclick=()=>{mode='raw';draw()};
+$('std').onclick=()=>{mode='std';draw()};
+$('play').onclick=()=>{
+  if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ N vergrößern';return}
+  const s=$('n'); if(+s.value>=400) s.value=8;
+  $('play').textContent='❚❚ Stopp';
+  timer=setInterval(()=>{s.value=Math.min(400,+s.value+4);draw();if(+s.value>=400){clearInterval(timer);timer=null;$('play').textContent='▶ N vergrößern'}},60);
+};
+draw();
+</script>
+</body>
+</html>
