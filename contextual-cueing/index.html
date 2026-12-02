@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contextual Cueing Monitor | Artyom Zinchenko</title>
+<meta name="description" content="A searchable list of published, peer-reviewed journal articles on contextual cueing since Chun and Jiang (1998), with APA citations and DOI links.">
+<link rel="stylesheet" href="../style.css?v=4">
+<script src="monitor.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../#home">Artyom Zinchenko</a>
+    <nav aria-label="Main navigation">
+      <a href="../#home">Home</a><a href="../#cv">CV</a><a href="../#projects">Projects</a><a href="../#publications">Publications</a><a href="../#teaching">Teaching</a><a href="./" aria-current="page">CC Monitor</a><a href="../#blog">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="section wrap">
+  <h1>Contextual Cueing Monitor</h1>
+  <p class="intro monitor-intro">Published, peer-reviewed journal articles on contextual cueing since Chun and Jiang (1998): visual, auditory, tactile and crossmodal search, with behavioural, eye-tracking, EEG/MEG, imaging, developmental, clinical and modelling work.</p>
+  <p class="muted" id="monitor-status">Loading the list…</p>
+
+  <div class="monitor-controls" hidden id="monitor-controls">
+    <label for="monitor-search">Search authors, titles, journals or years</label>
+    <input id="monitor-search" type="search" placeholder="e.g. tactile, Geyer, 2019, eye movements" autocomplete="off">
+    <div class="monitor-row">
+      <div>
+        <label for="monitor-topic">Topic</label>
+        <select id="monitor-topic"><option value="">All topics</option></select>
+      </div>
+      <div>
+        <label for="monitor-sort">Order</label>
+        <select id="monitor-sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+      </div>
+    </div>
+    <p class="muted" id="monitor-count" aria-live="polite"></p>
+  </div>
+
+  <div id="monitor-list"></div>
+  <noscript><p>Enable JavaScript to view the list.</p></noscript>
+
+  <details class="monitor-method">
+    <summary>How this list is compiled</summary>
+    <p>The list combines three searches in <a href="https://openalex.org/">OpenAlex</a>, an open index of scholarly works:</p>
+    <ul>
+      <li>every work with “contextual cueing” or “contextual cuing” in its title or abstract,</li>
+      <li>every work that cites Chun and Jiang (1998), and</li>
+      <li>a title search for related wording, such as “spatial context learning”.</li>
+    </ul>
+    <p>Each record was then screened by its title and abstract. The list keeps journal articles that study contextual cueing: learned associations between a repeated context and a target that guide search. It leaves out preprints, theses, book chapters, conference papers and conference abstracts, as well as related but distinct paradigms such as location probability cueing, distractor-location learning and priming of pop-out. Citations follow APA 7 and are built from the publishers’ records in Crossref.</p>
+    <p>No search finds everything. Studies that neither use the term nor cite Chun and Jiang (1998) can be missed, and publisher records sometimes contain errors. Topic labels are assigned automatically from titles and abstracts and are only a guide.</p>
+    <p>Missing a study, or found an error? <a href="mailto:zinchenko@uni-trier.de?subject=Contextual%20Cueing%20Monitor">Let me know</a>.</p>
+  </details>
+</main>
+<footer><div class="wrap footer-inner"><div><h2>Contact</h2><p>Chair of Cognitive Psychology · Trier University<br>Universitätsring 15, 54296 Trier, Germany</p></div><a href="mailto:zinchenko@uni-trier.de">zinchenko@uni-trier.de</a></div></footer>
+</body>
+</html>
