@@ -1,6 +1,12 @@
 "use strict";
 
 const byId = id => document.getElementById(id);
+
+// The publication list lives on the homepage; the Distribution Explorer on a teaching page.
+if (byId("publication-list")) setUpPublications();
+if (byId("distribution")) setUpExplorer();
+
+function setUpPublications() {
 const filterButtons = [...document.querySelectorAll("[data-filter]")];
 const recentList = byId("publication-list");
 const olderList = byId("older-publications");
@@ -42,6 +48,9 @@ for (const button of filterButtons) {
 }
 filterPublications("all");
 byId("publication-filters").hidden = false;
+}
+
+function setUpExplorer() {
 
 const lanczos = [676.5203681218851,-1259.1392167224028,771.3234287776531,
   -176.6150291621406,12.507343278686905,-.13857109526572012,
@@ -334,3 +343,4 @@ cutoff.addEventListener("input", () => update());
 tailDirection.addEventListener("change", () => update());
 selectDistribution();
 new ResizeObserver(() => update()).observe(canvas);
+}

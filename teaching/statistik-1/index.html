@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistik I | Teaching | Artyom Zinchenko</title>
+<link rel="stylesheet" href="../../style.css">
+<script src="../../explorer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" lang="en">Skip to content</a>
+<header class="site-header" lang="en">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../#home">Artyom Zinchenko</a>
+    <nav aria-label="Main navigation">
+      <a href="../../#home">Home</a><a href="../../#cv">CV</a><a href="../../#projects">Projects</a><a href="../../#publications">Publications</a><a href="../../#teaching">Teaching</a><a href="../../#blog">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="section wrap">
+  <a class="back-link" href="../../#teaching" lang="en">← Teaching</a>
+  <p class="kicker" lang="en">Statistics</p>
+  <h1>Statistik I</h1>
+  <p class="role">Wintersemester · Universität Trier</p>
+  <section id="distribution-explorer" class="explorer" aria-labelledby="explorer-title" lang="en">
+    <div class="explorer-head"><h2 id="explorer-title" class="h3">Distribution Explorer</h2><p>Change the distribution, its parameters, and the cutoff to see how the shaded tail probability changes.</p></div>
+    <div class="explorer-grid">
+      <div class="controls">
+        <label for="distribution">Distribution</label><select id="distribution"><option value="normal">Normal</option><option value="t">Student’s t</option><option value="chi">Chi-square</option><option value="f">F</option></select>
+        <div class="slider"><label id="parameter-one-label" for="parameter-one">Mean (μ)</label><output id="parameter-one-value" for="parameter-one">0</output><input id="parameter-one" type="range"></div>
+        <div id="parameter-two-group" class="slider"><label id="parameter-two-label" for="parameter-two">Standard deviation (σ)</label><output id="parameter-two-value" for="parameter-two">1</output><input id="parameter-two" type="range"></div>
+        <div class="slider"><label for="cutoff">Cutoff</label><output id="cutoff-value" for="cutoff">1.65</output><input id="cutoff" type="range"></div>
+        <label for="tail">Shade</label><select id="tail"><option value="right">Right tail</option><option value="left">Left tail</option></select>
+      </div>
+      <figure class="plot">
+        <canvas id="density" role="img" aria-label="Normal probability density with right tail shaded"></canvas>
+        <figcaption class="plot-caption"><span><i aria-hidden="true"></i> <span id="event">P(X ≥ 1.65)</span></span><output id="probability" aria-label="Tail probability">4.95%</output></figcaption>
+        <p class="plot-note" id="plot-note">The plot shows a finite range. The probability includes the full tail.</p>
+      </figure>
+    </div>
+    <noscript><p>Enable JavaScript to use the Distribution Explorer.</p></noscript>
+  </section>
+  <article id="noncentrality-topic" class="feature">
+    <h2 class="h3">Nonzentralität interaktiv</h2>
+    <p><strong>Was macht einen statistischen Test stärker?</strong> Verändere Effektgröße, Stichprobengröße und Signifikanzniveau. Beobachte, wann ein echter Effekt unentdeckt bleibt und wie sich die Teststärke verändert.</p>
+    <a class="topic-link" href="../nonzentralitaet/">Experiment starten</a>
+  </article></main>
+<footer lang="en"><div class="wrap footer-inner"><div><h2>Contact</h2><p>Chair of Cognitive Psychology · Trier University<br>Universitätsring 15, 54296 Trier, Germany</p></div><a href="mailto:zinchenko@uni-trier.de">zinchenko@uni-trier.de</a></div></footer>
+</body>
+</html>
