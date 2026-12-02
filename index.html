@@ -1,778 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dr. Artyom Zinchenko</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
-        }
-        
-        /* Header Navigation */
-        .header {
-            background: #2c3e50;
-            color: white;
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        
-            .nav-container {
-                max-width: 1200px;
-                margin: 0 auto;
-                display: flex;
-                justify-content: flex-start;
-                align-items: center;
-                padding: 0 2rem;
-                gap: 3rem;
-            }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            text-decoration: none;
-            color: white;
-        }
-        
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-        
-        .nav-menu a {
-            color: white;
-            text-decoration: none;
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            transition: background-color 0.3s;
-        }
-        
-        .nav-menu a:hover,
-        .nav-menu a.active {
-            background-color: #34495e;
-        }
-        
-        /* Social Icons in Header */
-        .social-header {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-            margin-left: auto;
-        }
-        
-        .social-header a {
-            color: white;
-            text-decoration: none;
-            padding: 0.5rem;
-            border-radius: 50%;
-            transition: background-color 0.3s;
-        }
-        
-        .social-header a:hover {
-            background-color: #34495e;
-        }
-        
-        /* Main Content */
-        .main-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
-        
-        /* Profile Section */
-        .profile-section {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-        
-        .profile-photo {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            margin: 0 auto 2rem;
-            background: #e9ecef;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            color: #6c757d;
-            border: 4px solid #dee2e6;
-        }
-        
-        .profile-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
-        
-        .profile-button {
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
-            padding: 0.5rem 1rem;
-            text-decoration: none;
-            color: #495057;
-            border-radius: 4px;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .profile-button:hover {
-            background: #e9ecef;
-            border-color: #adb5bd;
-        }
-        
-        /* Content Section */
-        .content-section {
-            background: white;
-            padding: 3rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            margin-bottom: 2rem;
-        }
-        
-        .page-content {
-            display: none;
-        }
-        
-        .page-content.active {
-            display: block;
-        }
-        
-        h1 {
-            color: #2c3e50;
-            margin-bottom: 1.5rem;
-            font-size: 2.5rem;
-        }
-        
-        h2 {
-            color: #34495e;
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-            font-size: 1.8rem;
-        }
-        
-        .intro-text {
-            font-size: 1.1rem;
-            color: #555;
-            margin-bottom: 2rem;
-        }
-        
-        .research-interests {
-            background: #f8f9fa;
-            padding: 2rem;
-            border-radius: 6px;
-            margin: 2rem 0;
-        }
-        
-        .research-interests ul {
-            list-style: none;
-            padding: 0;
-        }
-        
-        .research-interests li {
-            padding: 0.5rem 0;
-            padding-left: 1.5rem;
-            position: relative;
-        }
-        
-        .research-interests li:before {
-            content: "•";
-            color: #3498db;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-        
-        .contact-section {
-            background: #e8f4fd;
-            padding: 2rem;
-            border-radius: 6px;
-            margin: 2rem 0;
-        }
-        
-        .contact-section a {
-            color: #2980b9;
-            text-decoration: none;
-        }
-        
-        .contact-section a:hover {
-            text-decoration: underline;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .nav-container {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
-            .nav-menu {
-                gap: 1rem;
-            }
-            
-            .profile-buttons {
-                gap: 0.5rem;
-            }
-            
-            .profile-button {
-                font-size: 0.9rem;
-                padding: 0.4rem 0.8rem;
-            }
-            
-            .main-container {
-                padding: 2rem 1rem;
-            }
-            
-            .content-section {
-                padding: 2rem;
-            }
-        }
-        
-        /* Coming Soon Placeholder */
-        .coming-soon {
-            text-align: center;
-            padding: 3rem;
-            color: #6c757d;
-            font-style: italic;
-        }
-
- /* Publication Styles */
-        .pub-stats {
-            background: #f8f9fa;
-            padding: 1.5rem;
-            border-radius: 6px;
-            margin-bottom: 2rem;
-            display: flex;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-        
-        .pub-filters {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-        
-        .filter-btn {
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .filter-btn:hover,
-        .filter-btn.active {
-            background: #2c3e50;
-            color: white;
-        }
-        
-        .publication-item {
-            display: flex;
-            gap: 1.5rem;
-            padding: 2rem 0;
-            border-bottom: 1px solid #e9ecef;
-        }
-        
-        .pub-year {
-            font-weight: bold;
-            color: #2c3e50;
-            min-width: 60px;
-        }
-        
-        .pub-title {
-            color: #2c3e50;
-            margin-bottom: 0.5rem;
-            font-size: 1.2rem;
-        }
-        
-        .pub-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-        
-        .pub-link {
-            background: #e9ecef;
-            color: #495057;
-            padding: 0.3rem 0.8rem;
-            text-decoration: none;
-            border-radius: 4px;
-            font-size: 0.9rem;
-        }
-        
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PD Dr. Artyom Zinchenko | Cognitive Neuroscience</title>
+<meta name="description" content="Research, publications, and teaching by PD Dr. Artyom Zinchenko, cognitive neuroscientist and head of the EEG laboratory at Trier University.">
+<link rel="stylesheet" href="style.css">
+<script src="explorer.js" defer></script>
 </head>
 <body>
-    <!-- Header Navigation -->
-    <header class="header">
-        <div class="nav-container">
-            <a href="#" class="logo" onclick="showPage('home')">Dr. Artyom Zinchenko</a>
-            <nav>
-                <ul class="nav-menu">
-                    <li><a href="#" onclick="showPage('home')" class="nav-link active">Home</a></li>
-                    <li><a href="#" onclick="showPage('cv')" class="nav-link">CV</a></li>
-                    <li><a href="#" onclick="showPage('projects')" class="nav-link">Projects</a></li>
-                    <li><a href="#" onclick="showPage('publications')" class="nav-link">Publications</a></li>
-                    <li><a href="#" onclick="showPage('teaching')" class="nav-link">Teaching</a></li>
-                </ul>
-            </nav>
-            <div class="social-header">
-                <a href="https://github.com/ArtyomZinchenko" target="_blank" title="GitHub">📁</a>
-                <a href="#" target="_blank" title="Google Scholar">🎓</a>
-                <a href="#" target="_blank" title="ORCID">🔬</a>
-                <a href="mailto:artyom.zinchenko@psy.lmu.de" title="Email">✉️</a>
-            </div>
-        </div>
-    </header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home">Artyom Zinchenko</a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#cv">CV</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#blog">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="home" aria-labelledby="name">
+  <div class="wrap hero-grid">
+    <div class="identity">
+      <h1 id="name">PD Dr. Artyom Zinchenko</h1>
+      <p class="role">Head of the EEG Laboratory, Trier University</p>
+    </div>
+    <p class="intro">I study how experience shapes what we attend to, how we make perceptual decisions, and how confident we are in those decisions.</p>
+    <figure class="portrait"><img src="portrait.jpg" width="520" height="520" alt="Artyom Zinchenko"></figure>
+    <div class="profile-links">
+      <a href="https://www.uni-trier.de/en/universitaet/fachbereiche-faecher/fachbereich-i/faecher-und-institute/psychologie/professuren/cognitive-psychology/team/artyom-zinchenko">University profile</a><a href="https://scholar.google.com/citations?user=5ldTcToAAAAJ&amp;hl=de">Google Scholar</a><a href="https://orcid.org/0000-0003-2728-0981">ORCID</a><a href="https://github.com/ArtyomZinchenko">GitHub</a><a href="mailto:zinchenko@uni-trier.de">Email</a>
+    </div>
+  </div>
+</section>
 
-    <!-- Main Content -->
-    <main class="main-container">
-        
-        <!-- HOME PAGE -->
-        <div id="home" class="page-content active">
-            <!-- Profile Section -->
-            <section class="profile-section">
-                <div class="profile-photo">
-                    <img src="https://github.com/ArtyomZinchenko.png" alt="Dr. Artyom Zinchenko" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
-                    <!-- Replace with: <img src="your-photo.jpg" alt="Dr. Artyom Zinchenko" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"> -->
-                </div>
-                
-                <div class="profile-buttons">
-                    <a href="#" class="profile-button" target="_blank">📊 Google Scholar</a>
-                    <a href="https://github.com/ArtyomZinchenko" class="profile-button" target="_blank">💻 GitHub</a>
-                    <a href="#" class="profile-button" target="_blank">🔬 ORCID</a>
-                    <a href="#" class="profile-button" target="_blank">📧 Email</a>
-                </div>
-            </section>
+<section class="section wrap about" aria-labelledby="about-title">
+  <div>
+    <h2 id="about-title">About my research</h2>
+    <p>As a cognitive neuroscientist, I investigate how the brain processes information, makes perceptual decisions, and generates conscious awareness. My work combines behavioral experiments, EEG and other neuroimaging methods, eye tracking, immersive virtual reality, and computational modeling.</p>
+    <p>My current work examines how we learn and use regularities in the environment to guide attention, and how emotion and cognitive control shape that process.</p>
+  </div>
+  <div class="interest">
+    <h3>Research interests</h3>
+    <ul class="tags"><li>Statistical learning</li><li>Visual attention</li><li>Spatial memory</li><li>Cognitive control</li><li>Perceptual confidence</li><li>Metacognition</li></ul>
+  </div>
+</section>
 
-            <!-- Main Content -->
-            <section class="content-section">
-                <h1>Welcome to Artyom Zinchenko's website!</h1>
-                
-                <div class="intro-text">
-                    I am a cognitive neuroscientist at the 
-                    <a href="https://www.lmu.de/en/" target="_blank">Ludwig-Maximilians-Universität München (LMU Munich)</a>. 
-                    My research focuses on understanding the neural mechanisms underlying cognitive processes, 
-                    with particular emphasis on memory, attention, and decision-making.
-                </div>
-                
-                <p><strong>Current Position:</strong> Postdoctoral Researcher <br>
-                <strong>Institution:</strong> Ludwig-Maximilians-Universität München<br>
-                <strong>Location:</strong> Munich, Bavaria, Germany</p>
-                
-                <div class="research-interests">
-                    <h2>Research Interests</h2>
-                    <p>My research interests include:</p>
-                    <ul>
-                        <li>Cognitive neuroscience and neural mechanisms of cognition</li>
-                        <li>Visual perception and attention</li>
-                        <li>Perceptual decision making and confidence</li>
-                        <li>Neuroimaging methods (fMRI, EEG, MEG)</li>
-                        <li>Computational modeling of brain function</li>
-                        <li>Metacognition and awareness</li>
-                        <li>Statistical analysis and data science methods</li>
-                    </ul>
-                </div>
-                
-                <h2>About My Research</h2>
-                <p>
-                    As a cognitive neuroscientist, I investigate how the brain processes information, 
-                    makes perceptual decisions, and generates conscious awareness. My work combines 
-                    behavioral experiments, neuroimaging techniques, and computational modeling to 
-                    understand the neural basis of cognition. I am particularly interested in the 
-                    mechanisms underlying visual perception, attention, and the confidence we have 
-                    in our perceptual decisions.
-                </p>
-                
-                <div class="contact-section">
-                    <h2>Contact</h2>
-                    <p>
-                        Please feel free to <a href="mailto:artyom.zinchenko@psy.lmu.de">contact me</a> 
-                        if you have any questions about my research or would like to discuss 
-                        potential collaborations.
-                    </p>
-                    <p>
-                        <strong>Email:</strong> <a href="mailto:artyom.zinchenko@psy.lmu.de">artyom.zinchenko@psy.lmu.de</a><br>
-                        <strong>Office:</strong> [Your Office Location]<br>
-                        <strong>Phone:</strong> [Your Phone Number]
-                    </p>
-                </div>
-            </section>
-        </div>
+<section id="cv" class="section tint" aria-labelledby="cv-title">
+  <div class="wrap">
+    <h2 id="cv-title">Curriculum vitae</h2>
+    <div class="columns"><div><h3>Academic positions</h3><ol class="timeline"><li><span class="year">Oct 2026–present</span><div><h4>Head of the EEG laboratory</h4><p>Chair of Cognitive Psychology, Trier University</p></div></li><li><span class="year">2025–Sep 2026</span><div><h4>Principal Investigator, DFG-funded research project</h4><p>Chair of Neurocognitive Psychology, Ludwig-Maximilians-Universität München</p></div></li><li><span class="year">2021–2025</span><div><h4>Akademischer Rat a.Z.</h4><p>Chair of Neurocognitive Psychology, Ludwig-Maximilians-Universität München</p></div></li><li><span class="year">2018–2021</span><div><h4>Postdoctoral Research Fellow (DFG-funded research project)</h4><p>Chair of Neurocognitive Psychology, Ludwig-Maximilians-Universität München</p></div></li><li><span class="year">2012–2018</span><div><h4>Research Fellow / Doctoral Researcher</h4><p>Max Planck Institute for Human Cognitive and Brain Sciences, Leipzig</p></div></li></ol></div><div><h3>Academic qualifications</h3><ol class="timeline"><li><span class="year">2025</span><div><h4>Habilitation (Psychology)</h4><p>Ludwig-Maximilians-Universität München</p></div></li><li><span class="year">2018</span><div><h4>Dr. rer. nat. (PhD), Cognitive Neuroscience</h4><p>Max Planck Institute for Human Cognitive and Brain Sciences / University of Leipzig</p></div></li><li><span class="year">2012</span><div><h4>M.Sc. Cognitive Neuroscience</h4><p>Ludwig-Maximilians-Universität München</p></div></li><li><span class="year">2010</span><div><h4>B.A. Psychology</h4><p>American University of Central Asia, Bishkek, Kyrgyzstan</p></div></li></ol></div></div>
+    <details><summary>Technical skills and languages</summary><dl class="skills"><dt>Programming and statistics</dt><dd>R, MATLAB, Python, JASP, SPSS, Unity/C#</dd><dt>EEG analysis</dt><dd>EEGLAB, BrainVision Analyzer, FieldTrip</dd><dt>Neuroimaging</dt><dd>SPM, SFL</dd><dt>Languages</dt><dd>Russian (native), English (fluent), German (B2)</dd></dl></details>
+  </div>
+</section>
 
-        <!-- CV PAGE -->
-        <div id="cv" class="page-content">
-            <section class="content-section">
-                <h1>Curriculum Vitae</h1>
-                <div class="coming-soon">
-                    <h2>CV content will be added here</h2>
-                    <p>This section will include your academic background, education, positions, and achievements.</p>
-                </div>
-            </section>
-        </div>
+<section id="projects" class="section wrap" aria-labelledby="projects-title">
+  <h2 id="projects-title">Research projects</h2>
+  <article class="feature"><p class="kicker">DFG-funded research</p><h3>Control of memory-based attention</h3><p>This project examines how memory of spatial layouts guides visual search, and how the brain responds when a familiar layout leads to a different target location.</p><a href="https://gepris.dfg.de/project/527034988">DFG project record</a></article>
+</section>
 
-        <!-- PROJECTS PAGE -->
-        <div id="projects" class="page-content">
-            <section class="content-section">
-                <h1>Research Projects</h1>
-                <div class="coming-soon">
-                    <h2>Research projects will be listed here</h2>
-                    <p>This section will showcase your current and past research projects.</p>
-                </div>
-            </section>
-        </div>
+<section id="publications" class="section tint" aria-labelledby="pub-title">
+  <div class="wrap">
+    <h2 id="pub-title">Publications</h2>
+    <p>Publications and other scholarly works. See my <a href="https://scholar.google.com/citations?user=5ldTcToAAAAJ&amp;hl=de">Google Scholar profile</a> and <a href="https://www.uni-trier.de/en/universitaet/fachbereiche-faecher/fachbereich-i/faecher-und-institute/psychologie/professuren/cognitive-psychology/team/artyom-zinchenko">Trier University profile</a> for more.</p>
+    <div id="publication-filters" class="filters" role="group" hidden aria-label="Filter publications"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="journal" aria-pressed="false">Journal articles</button><button type="button" data-filter="conference" aria-pressed="false">Conference presentations</button><button type="button" data-filter="preprint" aria-pressed="false">Preprints</button><button type="button" data-filter="other" aria-pressed="false">Other works</button></div>
+    <p id="pub-count" class="muted" aria-live="polite">28 entries</p>
+    <div id="publication-list">
+<article class="publication" data-type="journal"><span class="year">2026</span><div><h3>Increasing Signal, Reducing Noise: Contrasting Neural Mechanisms of Attention in Visual Search</h3><p>Merit Bruckmaier, <strong>Artyom Zinchenko</strong>, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Journal of Cognitive Neuroscience</em>, 38(1), 89–99</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2026</span><div><h3>Emotional aftereffects in context-guided visual search: evidence from electrodermal activity and respiration</h3><p><strong>Artyom Zinchenko</strong>, Julia Föcker, Thomas Schenk, Thomas Geyer</p><p class="venue"><em>Cognition and Emotion</em>, 1–13</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2026</span><div><h3>Learning how: A “mindless” procedure alone gives rise to contextual cueing—A weakly supervised connectionist model of statistical context learning in visual search</h3><p>Werner Seitz, <strong>Artyom Zinchenko</strong>, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Psychonomic Bulletin &amp; Review</em>, 33(7), 248 · <a href="https://doi.org/10.3758/s13423-026-02999-0">DOI</a></p></div></article>
+<article class="publication" data-type="journal"><span class="year">2026</span><div><h3>Dual mechanisms of contextual cueing in immersive visual search</h3><p><strong>Artyom Zinchenko</strong>, Ananya Mandal, Heinrich R Liesefeld, Daniel Weinert, Thomas Geyer</p><p class="venue"><em>Cognition</em>, 273, 106540 · <a href="https://doi.org/10.1016/j.cognition.2026.106540">DOI</a></p></div></article>
+<article class="publication" data-type="preprint"><span class="year">2026</span><div><h3>Retrieval efficiency determines whether long-term memory supports or disrupts working memory</h3><p><strong>Artyom Zinchenko</strong>, Daniela Gresch, Melissa Võ, Thomas Geyer</p><p class="venue"><em>PsychArchives</em> · <a href="https://doi.org/10.23668/psycharchives.21805">DOI</a></p></div></article>
+<article class="publication" data-type="preprint"><span class="year">2026</span><div><h3>Individual differences in object localisation are associated with video game experience and attentional tracking capacity</h3><p>Fiammetta Marini, Bahar Yaman, <strong>Artyom Zinchenko</strong>, Harriet Batty, Mauro Manassi, Julia Föcker</p><p class="venue"><em>OSF</em></p></div></article>
+<article class="publication" data-type="preprint"><span class="year">2026</span><div><h3>The Attentional Thief: How Self-Paced Visual Exploration Compresses Subjective Time</h3><p>Chunyu Qu, <strong>Artyom Zinchenko</strong>, Siyi Chen, Zhuanghua Shi</p><p class="venue"><em>bioRxiv</em>, 2026–07</p></div></article>
+<article class="publication" data-type="preprint"><span class="year">2026</span><div><h3>Three stages, not two: immersive VR dissociates egocentric orienting from allocentric alignment and identification in memory-guided visual search</h3><p><strong>Artyom Zinchenko</strong>, Lingyue Chen, Zhuanghua Shi, Thomas Geyer, Loes van Dam</p><p class="venue"><em>PsychArchives</em> · <a href="https://doi.org/10.23668/psycharchives.22360">DOI</a></p></div></article>
+<article class="publication" data-type="journal"><span class="year">2026</span><div><h3>Spatial Memory Guides Attention before Object Recognition: Evidence from Lateralized N1pc Responses</h3><p>Chengyu Fan, Markus Conci, Hermann J Müller, Thomas Geyer, <strong>Artyom Zinchenko</strong></p><p class="venue"><em>Journal of Cognitive Neuroscience</em>, 1–11 · <a href="https://doi.org/10.1162/JOCN.a.2732">DOI</a></p></div></article>
+<article class="publication" data-type="journal"><span class="year">2026</span><div><h3>Video game players exhibit enhanced object localisation</h3><p>Fiammetta Marini, Bahar Yaman, <strong>Artyom Zinchenko</strong>, Harriet Batty, Mauro Manassi, Julia Föcker</p><p class="venue"><em>International Journal of Human-Computer Interaction</em></p></div></article>
+<article class="publication" data-type="journal"><span class="year">2025</span><div><h3>Top-down and emotional attention in blind and sighted individuals</h3><p><strong>Artyom Zinchenko</strong>, Thomas Geyer, Julia C Gädeke, Julia Föcker</p><p class="venue"><em>Quarterly Journal of Experimental Psychology</em>, 17470218241311202</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2025</span><div><h3>Withstand context: Standing posture improves contextual cueing in challenging visual search</h3><p><strong>Artyom Zinchenko</strong>, Nuno Busch, Gordon Dodwell, Thomas Geyer</p><p class="venue"><em>Psychophysiology</em>, 62(7), e70108 · <a href="https://doi.org/10.1111/psyp.70108">DOI</a></p></div></article>
+<article class="publication" data-type="preprint"><span class="year">2025</span><div><h3>Statistical Learning in Visual Search Inside and Outside the Initial Field of View</h3><p><strong>Artyom Zinchenko</strong>, Ananya Mandal, Heinrich R Liesefeld, Daniel Weinert, Thomas Geyer</p><p class="venue"><em>SSRN</em> · <a href="https://doi.org/10.2139/ssrn.5240498">DOI</a> · <a href="https://doi.org/10.1016/j.cognition.2026.106540">Published version</a></p></div></article>
+<article class="publication" data-type="journal"><span class="year">2025</span><div><h3>Eye on context: Individual differences reveal the mechanisms of statistical learning</h3><p><strong>Artyom Zinchenko</strong>, Markus Conci, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Quarterly Journal of Experimental Psychology</em>, 78(11), 2570–2582</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2025</span><div><h3>Withstand control: standing posture differentially affects space-based and feature-based cognitive control through enhanced physiological arousal</h3><p>Nuno Busch, <strong>Artyom Zinchenko</strong>, Martin Halle, Thomas Geyer</p><p class="venue"><em>Scientific reports</em>, 15(1), 26347 · <a href="https://doi.org/10.1038/s41598-025-11692-6">DOI</a></p></div></article>
+<article class="publication" data-type="preprint"><span class="year">2025</span><div><h3>Statistical learning in the auditory modality: Identities are all you need</h3><p>Ananya Mandal, Thomas Geyer, Heinrich Liesefeld, <strong>Artyom Zinchenko</strong></p><p class="venue"><em>OSF</em> · <a href="https://doi.org/10.31234/osf.io/nfst2_v1">DOI</a></p></div></article>
+<article class="publication" data-type="preprint"><span class="year">2025</span><div><h3>Beyond temporal order: Spatial contextual cueing in sequential visual search</h3><p><strong>Artyom Zinchenko</strong>, Ananya Mandal, Thomas Geyer</p><p class="venue"><em>PsychArchives</em> · <a href="https://doi.org/10.23668/psycharchives.21311">DOI</a></p></div></article>
+<article class="publication" data-type="journal"><span class="year">2024</span><div><h3>Mission impossible? Spatial context relearning following a target relocation event depends on cue predictiveness</h3><p>Thomas Geyer, <strong>Artyom Zinchenko</strong>, Werner Seitz, Merve Balik, Hermann J Müller, Markus Conci</p><p class="venue"><em>Psychonomic Bulletin &amp; Review</em>, 31(1), 148–155</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2024</span><div><h3>Distraction from long-term memory in visual search: Acquired procedural and template-based memory interfere with contextual cueing after target re-location</h3><p>Werner Seitz, <strong>Artyom Zinchenko</strong>, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Visual Cognition</em>, 32(9-10), 763–784</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2024</span><div><h3>Environmental regularities mitigate attentional misguidance in contextual cueing of visual search.</h3><p><strong>Artyom Zinchenko</strong>, Markus Conci, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Journal of Experimental Psychology: Learning, Memory, and Cognition</em>, 50(5), 699</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2024</span><div><h3>Individual peak alpha frequency does not index individual differences in inhibitory cognitive control</h3><p>Nuno Busch, Thomas Geyer, <strong>Artyom Zinchenko</strong></p><p class="venue"><em>Psychophysiology</em>, 61(8), e14586</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2024</span><div><h3>Blocked versus interleaved: How range contexts modulate time perception and its EEG signatures</h3><p>Cemre Baykan, Xiuna Zhu, <strong>Artyom Zinchenko</strong>, Zhuanghua Shi</p><p class="venue"><em>Psychophysiology</em>, 61(8), e14585</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2024</span><div><h3>When experience with scenes foils attentional orienting: ERP evidence against flexible target-context mapping in visual search</h3><p><strong>Artyom Zinchenko</strong>, Thomas Geyer, Xuelian Zang, Zhuanghua Shi, Hermann J Müller, Markus Conci</p><p class="venue"><em>Cortex</em>, 175, 41–53</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2024</span><div><h3>Emotional modulation of statistical learning in visual search</h3><p><strong>Artyom Zinchenko</strong>, Afton M Bierlich, Markus Conci, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Frontiers in Cognition</em>, 3, 1404112</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2024</span><div><h3>Invariant contexts reduce response time variability in visual search in an age-specific way: A comparison of children, teenagers, and adults</h3><p>Chengyu Fan, <strong>Artyom Zinchenko</strong>, Lihan Chen, Jiao Wu, Yeke Qian, Xuelian Zang</p><p class="venue"><em>Attention, Perception, &amp; Psychophysics</em>, 86(6), 1974–1988</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2024</span><div><h3>Investigating the role of structural connectivity in the individuals with moderate hearing loss</h3><p>AHM Ruhul Quddus, Mst Shahnaj Pervin, <strong>Artyom Zinchenko</strong>, Md Mamun Al Amin</p><p class="venue"><em>Brain Disorders</em>, 16, 100165</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2024</span><div><h3>Exploring the Effects of Prefrontal Transcranial Direct Current Stimulation on Brain Metabolites: A Concurrent tDCS-MRS Study</h3><p>Gizem Vural, Aldo Soldini, Frank Padberg, Berkhan Karslı, <strong>Artyom Zinchenko</strong>, Stephan Goerigk, Alexander Soutschek, Eva Mezger, Sophia Stoecklein, Lucia Bulubas, et al.</p><p class="venue"><em>Human Brain Mapping</em>, 45(18), e70097</p></div></article>
+<article class="publication" data-type="conference"><span class="year">2024</span><div><h3>Withstand Control: Standing posture may differentially affect space-based and feature-based cognitive control through enhanced physiological arousal</h3><p>Busch, N., <strong>Zinchenko, A.</strong>, Halle, M., & Geyer, T.</p><p class="venue"><em>Conference presentation</em></p></div></article>
+    </div>
+    <details id="publication-archive">
+      <summary><span class="archive-more">See more publications</span><span class="archive-less">Show fewer publications</span> <span id="archive-count" class="muted">(42)</span></summary>
+      <div id="older-publications">
+<article class="publication" data-type="conference"><span class="year">2023</span><div><h3>Statistical learning in visual search:‘contextual cueing’reflects the acquisition of an optimal,‘one-for-all’oculomotor scanning strategy</h3><p>Werner Seitz, <strong>Artyom Zinchenko</strong>, Hermann Müller, Thomas Geyer</p><p class="venue"><em>Conference presentation</em></p></div></article>
+<article class="publication" data-type="journal"><span class="year">2023</span><div><h3>Electrophysiological signatures of temporal context in the bisection task</h3><p>Cemre Baykan, Xiuna Zhu, <strong>Artyom Zinchenko</strong>, Hermann J Müller, Zhuanghua Shi</p><p class="venue"><em>Experimental Brain Research</em>, 241(8), 2081–2096</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2023</span><div><h3>Contextual cueing of visual search reflects the acquisition of an optimal, one-for-all oculomotor scanning strategy</h3><p>Werner Seitz, <strong>Artyom Zinchenko</strong>, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Communications Psychology</em>, 1(1), 20</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2022</span><div><h3>Cross-modal contextual memory guides selective attention in visual-search tasks</h3><p>Siyi Chen, Zhuanghua Shi, <strong>Artyom Zinchenko</strong>, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Psychophysiology</em>, 59(7), e14025</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2022</span><div><h3>Video game play does not improve spatial skills when controlling for speed-accuracy trade-off: Evidence from mental-rotation and mental-folding tasks</h3><p>Ali Safaei, Mahdieh Rahmanian, Mohammad Oraki, <strong>Artyom Zinchenko</strong></p><p class="venue"><em>Perceptual and Motor Skills</em>, 129(3), 488–512</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2022</span><div><h3>Contextual cueing in co-active visual search: Joint action allows acquisition of task-irrelevant context</h3><p>Xuelian Zang, <strong>Artyom Zinchenko</strong>, Jiao Wu, Xiuna Zhu, Fang Fang, Zhuanghua Shi</p><p class="venue"><em>Attention, Perception, &amp; Psychophysics</em>, 84(4), 1114–1129</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2022</span><div><h3>Multisensory rather than unisensory representations contribute to statistical context learning in tactile search</h3><p>Siyi Chen, Thomas Geyer, <strong>Artyom Zinchenko</strong>, Hermann J Müller, Zhuanghua Shi</p><p class="venue"><em>Journal of Cognitive Neuroscience</em>, 34(9), 1702–1717</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2022</span><div><h3>The acquisition but not adaptation of contextual memories is enhanced in action video-game players</h3><p><strong>Artyom Zinchenko</strong>, Thomas Geyer, Julia Föcker</p><p class="venue"><em>Computers in Human Behavior</em>, 137, 107401</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2021</span><div><h3>Why are acquired search-guiding context memories resistant to updating?</h3><p>Thomas Geyer, Werner Seitz, <strong>Artyom Zinchenko</strong>, Hermann J Müller, Markus Conci</p><p class="venue"><em>Frontiers in Psychology</em>, 12, 650245</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2021</span><div><h3>Task-irrelevant context learned under rapid display presentation: Selective attention in associative blocking</h3><p>Xuelian Zang, Leonardo Assumpção, Jiao Wu, Xiaowei Xie, <strong>Artyom Zinchenko</strong></p><p class="venue"><em>Frontiers in Psychology</em>, 12, 675848</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2021</span><div><h3>Affective Modulation of Working Memory Maintenance: The Role of Positive and Negative Emotions</h3><p>Ahu Gokce, <strong>Artyom Zinchenko</strong>, Efsun Annac, Markus Conci, Thomas Geyer</p><p class="venue"><em>Advances in Cognitive Psychology</em>, 17(2), 107–116</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2021</span><div><h3>V5/MT+ modulates spatio-temporal integration differently across and within hemifields: Causal evidence from TMS</h3><p><strong>Artyom Zinchenko</strong>, Stephanie Brunner, Lingyue Chen, Zhuanghua Shi, Paul CJ Taylor, Hermann J Müller</p><p class="venue"><em>Neuropsychologia</em>, 161, 107995</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2021</span><div><h3>Inter-trial effects in priming of pop-out: Comparison of computational updating models</h3><p>Fredrik Allenmark, Ahu Gokce, Thomas Geyer, <strong>Artyom Zinchenko</strong>, Hermann J Müller, Zhuanghua Shi</p><p class="venue"><em>PLoS Computational Biology</em>, 17(9), e1009332</p></div></article>
+<article class="publication" data-type="conference"><span class="year">2021</span><div><h3>Action video game players learn spatial configurations of visual information more efficiently compared to non-gamers</h3><p><strong>Artyom Zinchenko</strong>, Thomas Geyer, Julia Focker</p><p class="venue"><em>PERCEPTION</em>, 50(1 SUPPL), 203–204</p></div></article>
+<article class="publication" data-type="conference"><span class="year">2021</span><div><h3>Context-based prediction and neural variability</h3><p>Merit Bruckmaier, <strong>Artyom Zinchenko</strong>, Hermann J Mueller, Thomas Geyer</p><p class="venue"><em>PERCEPTION</em>, 50(1 SUPPL), 17–17</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2020</span><div><h3>Affective modulation of memory-based guidance in visual search: Dissociative role of positive and negative emotions.</h3><p><strong>Artyom Zinchenko</strong>, Thomas Geyer, Hermann J Müller, Markus Conci</p><p class="venue"><em>Emotion</em>, 20(7), 1301</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2020</span><div><h3>Moving towards dynamics: Emotional modulation of cognitive and emotional control</h3><p><strong>Artyom Zinchenko</strong>, Sonja A Kotz, Erich Schröger, Philipp Kanske</p><p class="venue"><em>International Journal of Psychophysiology</em>, 147, 193–201</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2020</span><div><h3>The role of spatial selective attention in the processing of affective prosodies in congenitally blind adults: an ERP study</h3><p>Pavlos Topalidis, <strong>Artyom Zinchenko</strong>, Julia C Gädeke, Julia Föcker</p><p class="venue"><em>Brain Research</em>, 1739, 146819</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2020</span><div><h3>Distributed attention beats the down-side of statistical context learning in visual search</h3><p><strong>Artyom Zinchenko</strong>, Markus Conci, Johannes Hauser, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Journal of Vision</em>, 20(7), 4–4</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2020</span><div><h3>Automatic guidance (and misguidance) of visuospatial attention by acquired scene memory: Evidence from an N1pc polarity reversal</h3><p><strong>Artyom Zinchenko</strong>, Markus Conci, Thomas Töllner, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Psychological Science</em>, 31(12), 1531–1543</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2020</span><div><h3>Correction to: The effect of black tea on human cognitive performance in a cognitive test battery</h3><p>Ashfique Rizwan, <strong>Artyom Zinchenko</strong>, Ceylan Özdem, Md. Sohel Rana, Md. Mamun Al-Amin</p><p class="venue"><em>Clinical Phytoscience</em>, 6, 37 · <a href="https://doi.org/10.1186/s40816-020-00186-9">DOI</a></p></div></article>
+<article class="publication" data-type="journal"><span class="year">2019</span><div><h3>Taking attention out of context: Frontopolar transcranial magnetic stimulation abolishes the formation of new context memories in visual search</h3><p><strong>Artyom Zinchenko</strong>, Markus Conci, Paul CJ Taylor, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Journal of Cognitive Neuroscience</em>, 31(3), 442–452</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2019</span><div><h3>Astaxanthin ameliorates scopolamine-induced spatial memory deficit via reduced cortical-striato-hippocampal oxidative stress</h3><p>Md Mamun Al-Amin, Waich Mahmud, Mst Shahnaj Pervin, SM Ridwanul Islam, Muhammad Ashikur Rahman, <strong>Artyom Zinchenko</strong></p><p class="venue"><em>Brain Research</em>, 1710, 74–81</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2019</span><div><h3>Affective modulation of executive control in early childhood: Evidence from ERPs and a Go/Nogo task</h3><p><strong>Artyom Zinchenko</strong>, Siyi Chen, Renlai Zhou</p><p class="venue"><em>Biological psychology</em>, 144, 54–63</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2019</span><div><h3>Behavioural evidence for a single memory system in contextual cueing</h3><p>Lisa M Kroell, Bernhard Schlagbauer, <strong>Artyom Zinchenko</strong>, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Visual Cognition</em>, 27(5-8), 551–562</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2019</span><div><h3>Attentional (mis) guidance by a contextual memory template in early vision</h3><p>Markus Conci, <strong>Artyom Zinchenko</strong>, Thomas Töllner, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Journal of Vision</em>, 19(10), 214a–214a</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2018</span><div><h3>Hippocampal subfield volume changes in subtypes of attention deficit hyperactivity disorder</h3><p>Mamun Al-Amin, <strong>Artyom Zinchenko</strong>, Thomas Geyer</p><p class="venue"><em>Brain research</em>, 1685, 1–8</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2018</span><div><h3>Global repetition influences contextual cueing</h3><p>Xuelian Zang, <strong>Artyom Zinchenko</strong>, Lina Jia, Leonardo Assumpção, Hong Li</p><p class="venue"><em>Frontiers in Psychology</em>, 9, 402</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2018</span><div><h3>Predictive visual search: Role of environmental regularities in the learning of context cues</h3><p><strong>Artyom Zinchenko</strong>, Markus Conci, Hermann J Müller, Thomas Geyer</p><p class="venue"><em>Attention, Perception, &amp; Psychophysics</em>, 80(5), 1096–1109</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2018</span><div><h3>Modulation of cognitive and emotional control in age-related mild-to-moderate hearing loss</h3><p><strong>Artyom Zinchenko</strong>, Philipp Kanske, Christian Obermeier, Erich Schröger, Arno Villringer, Sonja A Kotz</p><p class="venue"><em>Frontiers in Neurology</em>, 9, 783</p></div></article>
+<article class="publication" data-type="other"><span class="year">2018</span><div><h3>Prediction and Control in Multisensory Emotion Integration</h3><p><strong>Artyom Zinchenko</strong></p><p class="venue"><em>Universität Leipzig</em> · Doctoral dissertation</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2017</span><div><h3>Positive emotion impedes emotional but not cognitive conflict processing</h3><p><strong>Artyom Zinchenko</strong>, Christian Obermeier, Philipp Kanske, Erich Schröger, Sonja A Kotz</p><p class="venue"><em>Cognitive, Affective, &amp; Behavioral Neuroscience</em>, 17(3), 665–677</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2017</span><div><h3>Content specificity of attentional bias to threat in post-traumatic stress disorder</h3><p><strong>Artyom Zinchenko</strong>, MM Al-Amin, MM Alam, W Mahmud, N Kabir, HM Reza, THJ Burne</p><p class="venue"><em>Journal of Anxiety Disorders</em>, 50, 33–39</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2017</span><div><h3>The Influence of Negative Emotion on Cognitive and Emotional Control Remains Intact in Aging</h3><p><strong>Artyom Zinchenko</strong>, Christian Obermeier, Philipp Kanske, Erich Schröger, Arno Villringer, Sonja A. Kotz</p><p class="venue"><em>Frontiers in Aging Neuroscience</em>, 9, 349</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2017</span><div><h3>The effect of black tea on human cognitive performance in a cognitive test battery</h3><p>Ashfique Rizwan, <strong>Artyom Zinchenko</strong>, Ceylan Özdem, Md. Sohel Rana, Md. Mamun Al-Amin</p><p class="venue"><em>Clinical Phytoscience</em>, 3, 13 · <a href="https://doi.org/10.1186/s40816-017-0049-4">DOI</a></p></div></article>
+<article class="publication" data-type="journal"><span class="year">2016</span><div><h3>Picture novelty influences response selection and inhibition: The role of the in-group Bias and task-difficulty</h3><p><strong>Artyom Zinchenko</strong>, Waich Mahmud, Musrura Mefta Alam, Nadia Kabir, Md Mamun Al-Amin</p><p class="venue"><em>Plos one</em>, 11(10), e0165470</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2015</span><div><h3>Local feature suppression effect in face and non-face stimuli</h3><p><strong>Artyom Zinchenko</strong>, Hyojung Kim, Adrian Danek, Hermann J Müller, Dragan Rangelov</p><p class="venue"><em>Psychological research</em>, 79(2), 194–205</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2015</span><div><h3>Emotion and goal-directed behavior: ERP evidence on cognitive and emotional conflict</h3><p><strong>Artyom Zinchenko</strong>, Philipp Kanske, Christian Obermeier, Erich Schröger, Sonja A Kotz</p><p class="venue"><em>Social cognitive and affective neuroscience</em>, 10(11), 1577–1587</p></div></article>
+<article class="publication" data-type="journal"><span class="year">2014</span><div><h3>Cognitive features of self-stigmatization among juvenile delinquents</h3><p><strong>Artyom A Zinchenko</strong>, Mamun Al-Amin, Elena Molchanova</p><p class="venue"><em>Journal of Health Disparities Research and Practice</em>, 8(2), 4</p></div></article>
+<article class="publication" data-type="conference"><span class="year">2013</span><div><h3>Event-related correlates of emotions and effortful control</h3><p><strong>Artyom Zinchenko</strong>, Philipp Kanske, Erich Schröger, Sonja A Kotz</p><p class="venue"><em>Retreat Department of Neuropsychology</em></p></div></article>
+<article class="publication" data-type="journal"><span class="year">2012</span><div><h3>Study on polypharmacy in patients with cardiovascular diseases</h3><p>Md Mamun Al-Amin, <strong>Artyom Zinchenko</strong>, Md Sohel Rana, Mir Muhammad Nasir Uddin, Shahnaj Pervin</p><p class="venue"><em>Journal of Applied Pharmaceutical Science</em>, 2(12), 053–060</p></div></article>
+<article class="publication" data-type="preprint"><span class="year">Undated</span><div><h3>Stereotypes Guide Early Spatial Attention: Evidence from Inhibition of Return</h3><p><strong>Artyom Zinchenko</strong>, Waich Mahmud, Ashfique Rizwan, Arifur Rahman Apu, Malabika Sarker, Atonu Rabbani</p><p class="venue"><em>SSRN</em> · <a href="https://ssrn.com/abstract=5370070">SSRN record</a></p></div></article>
+      </div>
+    </details>
+  </div>
+</section>
 
-        <!-- PUBLICATIONS PAGE -->
-        <div id="publications" class="page-content">
-            <section class="content-section">
-                <h1>Publications</h1>
-                
-               <!-- Publication Statistics -->
-                <div class="pub-stats">
-                    <div class="stat-item">
-                        <strong>Google Scholar:</strong> <a href="https://scholar.google.com/citations?user=5ldTcToAAAAJ&hl=de" target="_blank">View Profile</a>
-                    </div>
-                    <div class="stat-item">
-                        <strong>ORCID:</strong> <a href="https://orcid.org/0000-0003-2728-0981" target="_blank">0000-0003-2728-0981</a>
-                    </div>
-                </div>
-
-                <!-- Filter Options -->
-                <div class="pub-filters">
-                    <button class="filter-btn active" onclick="filterPublications('all')">All</button>
-                    <button class="filter-btn" onclick="filterPublications('journal')">Journal Articles</button>
-                    <button class="filter-btn" onclick="filterPublications('conference')">Conference Papers</button>
-                    <button class="filter-btn" onclick="filterPublications('preprint')">Preprints</button>
-                </div>
-                
-            <!-- Publications List -->
-                <div class="publications-list">
-                    
-                    <div class="publication-item journal">
-                        <div class="pub-year">2025</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Withstand Context: Standing Posture Improves Contextual Cueing in Challenging Visual Search</h3>
-                            <div class="pub-authors"><strong>Zinchenko, A.</strong>, Busch, N., Dodwell, G., & Geyer, T.</div>
-                            <div class="pub-journal"><em>In press</em></div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2025</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Eye on context: Individual differences reveal the mechanisms of statistical learning</h3>
-                            <div class="pub-authors"><strong>Zinchenko, A.</strong>, Conci, M., Mueller, H. J., & Geyer, T.</div>
-                            <div class="pub-journal"><em>Quarterly Journal of Experimental Psychology</em></div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2025</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Top-down and emotional attention in blind and sighted individuals</h3>
-                            <div class="pub-authors"><strong>Zinchenko, A.</strong>, Geyer, T., Gädeke, J. C., & Föcker, J.</div>
-                            <div class="pub-journal"><em>Quarterly Journal of Experimental Psychology</em>, 17470218241311202</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2024</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Exploring the Effects of Prefrontal Transcranial Direct Current Stimulation on Brain Metabolites: A Concurrent tDCS‐MRS Study</h3>
-                            <div class="pub-authors">Vural, G., Soldini, A., Padberg, F., Karslı, B., <strong>Zinchenko, A.</strong>, Goerigk, S., et al.</div>
-                            <div class="pub-journal"><em>Human Brain Mapping</em>, 45(18), e70097</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2024</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Investigating the role of structural connectivity in the individuals with moderate hearing loss</h3>
-                            <div class="pub-authors">Quddus, A. H. M. R., Pervin, M. S., <strong>Zinchenko, A.</strong>, & Al Amin, M. M.</div>
-                            <div class="pub-journal"><em>Brain Disorders</em>, 16, 100165</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item conference">
-                        <div class="pub-year">2024</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Withstand Control: Standing posture may differentially affect space-based and feature-based cognitive control through enhanced physiological arousal</h3>
-                            <div class="pub-authors">Busch, N., <strong>Zinchenko, A.</strong>, Halle, M., & Geyer, T.</div>
-                            <div class="pub-journal"><em>Conference presentation</em></div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2024</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Invariant contexts reduce response time variability in visual search in an age-specific way: A comparison of children, teenagers, and adults</h3>
-                            <div class="pub-authors">Fan, C., <strong>Zinchenko, A.</strong>, Chen, L., Wu, J., Qian, Y., & Zang, X.</div>
-                            <div class="pub-journal"><em>Attention, Perception, & Psychophysics</em>, 86(6), 1974-1988</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2024</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Blocked versus interleaved: How range contexts modulate time perception and its EEG signatures</h3>
-                            <div class="pub-authors">Baykan, C., Zhu, X., <strong>Zinchenko, A.</strong>, & Shi, Z.</div>
-                            <div class="pub-journal"><em>Psychophysiology</em>, 61(8), e14585</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2024</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Individual peak alpha frequency does not index individual differences in inhibitory cognitive control</h3>
-                            <div class="pub-authors">Busch, N., Geyer, T., & <strong>Zinchenko, A.</strong></div>
-                            <div class="pub-journal"><em>Psychophysiology</em>, 61(8), e14586</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2024</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Emotional modulation of statistical learning in visual search</h3>
-                            <div class="pub-authors"><strong>Zinchenko, A.</strong>, Bierlich, A. M., Conci, M., Müller, H. J., & Geyer, T.</div>
-                            <div class="pub-journal"><em>Frontiers in Cognition</em>, 3, 1404112</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2024</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">When experience with scenes foils attentional orienting: ERP evidence against flexible target-context mapping in visual search</h3>
-                            <div class="pub-authors"><strong>Zinchenko, A.</strong>, Geyer, T., Zang, X., Shi, Z., Müller, H. J., & Conci, M.</div>
-                            <div class="pub-journal"><em>Cortex</em>, 175, 41-53</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2024</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Environmental regularities mitigate attentional misguidance in contextual cueing of visual search</h3>
-                            <div class="pub-authors"><strong>Zinchenko, A.</strong>, Conci, M., Müller, H. J., & Geyer, T.</div>
-                            <div class="pub-journal"><em>Journal of Experimental Psychology: Learning, Memory, and Cognition</em>, 50(5), 699</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2024</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Distraction from long-term memory in visual search: Acquired procedural and template-based memory interfere with contextual cueing after target re-location</h3>
-                            <div class="pub-authors">Seitz, W., <strong>Zinchenko, A.</strong>, Müller, H. J., & Geyer, T.</div>
-                            <div class="pub-journal"><em>Visual Cognition</em>, 1-22</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2024</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Mission impossible? Spatial context relearning following a target relocation event depends on cue predictiveness</h3>
-                            <div class="pub-authors">Geyer, T., <strong>Zinchenko, A.</strong>, Seitz, W., Balik, M., Müller, H. J., & Conci, M.</div>
-                            <div class="pub-journal"><em>Psychonomic Bulletin & Review</em>, 31(1), 148-155</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2023</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Contextual cueing of visual search reflects the acquisition of an optimal, one-for-all oculomotor scanning strategy</h3>
-                            <div class="pub-authors">Seitz, W., <strong>Zinchenko, A.</strong>, Müller, H. J., & Geyer, T.</div>
-                            <div class="pub-journal"><em>Communications Psychology</em>, 1(1), 20</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2023</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Electrophysiological signatures of temporal context in the bisection task</h3>
-                            <div class="pub-authors">Baykan, C., Zhu, X., <strong>Zinchenko, A.</strong>, Müller, H. J., & Shi, Z.</div>
-                            <div class="pub-journal"><em>Experimental Brain Research</em>, 241(8), 2081-2096</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item conference">
-                        <div class="pub-year">2023</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Statistical learning in visual search: 'contextual cueing' reflects the acquisition of an optimal, 'one-for-all' oculomotor scanning strategy</h3>
-                            <div class="pub-authors">Seitz, W., <strong>Zinchenko, A.</strong>, Müller, H., & Geyer, T.</div>
-                            <div class="pub-journal"><em>Conference presentation</em></div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2022</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">The acquisition but not adaptation of contextual memories is enhanced in action video-game players</h3>
-                            <div class="pub-authors"><strong>Zinchenko, A.</strong>, Geyer, T., & Föcker, J.</div>
-                            <div class="pub-journal"><em>Computers in Human Behavior</em>, 137, 107401</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2022</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Multisensory rather than unisensory representations contribute to statistical context learning in tactile search</h3>
-                            <div class="pub-authors">Chen, S., Geyer, T., <strong>Zinchenko, A.</strong>, Müller, H. J., & Shi, Z.</div>
-                            <div class="pub-journal"><em>Journal of Cognitive Neuroscience</em>, 34(9), 1702-1717</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="publication-item journal">
-                        <div class="pub-year">2022</div>
-                        <div class="pub-content">
-                            <h3 class="pub-title">Cross‐modal contextual memory guides selective attention in visual‐search tasks</h3>
-                            <div class="pub-authors">Chen, S., Shi, Z., <strong>Zinchenko, A.</strong>, Müller, H. J., & Geyer, T.</div>
-                            <div class="pub-journal"><em>Psychophysiology</em>, 59(7), e14025</div>
-                            <div class="pub-links">
-                                <a href="#" class="pub-link">PDF</a>
-                                <a href="#" class="pub-link">DOI</a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                </div>
-        
-
-        <!-- TEACHING PAGE -->
-        <div id="teaching" class="page-content">
-            <section class="content-section">
-                <h1>Teaching</h1>
-                <div class="coming-soon">
-                    <h2>Teaching information will be added here</h2>
-                    <p>This section will include information about courses you teach, supervision, and educational activities.</p>
-                </div>
-            </section>
-        </div>
-
-    </main>
-
-    <script>
-        function showPage(pageId) {
-            // Hide all pages
-            const pages = document.querySelectorAll('.page-content');
-            pages.forEach(page => page.classList.remove('active'));
-            
-            // Show selected page
-            document.getElementById(pageId).classList.add('active');
-            
-            // Update navigation
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(link => link.classList.remove('active'));
-            event.target.classList.add('active');
-        }
-
-        function filterPublications(type) {
-            const publications = document.querySelectorAll('.publication-item');
-            const buttons = document.querySelectorAll('.filter-btn');
-            
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            
-            publications.forEach(pub => {
-                if (type === 'all' || pub.classList.contains(type)) {
-                    pub.style.display = 'flex';
-                } else {
-                    pub.style.display = 'none';
-                }
-            });
-        }
-        
-    </script>
+<section id="teaching" class="section wrap" aria-labelledby="teaching-title">
+  <h2 id="teaching-title">Teaching</h2>
+  <h3>Trier University</h3>
+  <ul class="courses">
+    <li><span lang="de">Statistik I</span><span>Winter semester · German</span></li>
+    <li><span lang="de">Statistik II</span><span>Summer semester · German</span></li>
+    <li><span lang="de">Fortgeschrittene Methoden in Neuro-Cognitive Psychology</span><span>English</span></li>
+    <li><span lang="de">Methodenkritisches Lesen</span><span>English</span></li>
+  </ul>
+  <section id="distribution-explorer" class="explorer" aria-labelledby="explorer-title">
+    <div class="explorer-head"><h3 id="explorer-title">Distribution Explorer</h3><p>Change the distribution, its parameters, and the cutoff to see how the shaded tail probability changes.</p></div>
+    <div class="explorer-grid">
+      <div class="controls">
+        <label for="distribution">Distribution</label><select id="distribution"><option value="normal">Normal</option><option value="t">Student’s t</option><option value="chi">Chi-square</option><option value="f">F</option></select>
+        <div class="slider"><label id="parameter-one-label" for="parameter-one">Mean (μ)</label><output id="parameter-one-value" for="parameter-one">0</output><input id="parameter-one" type="range"></div>
+        <div id="parameter-two-group" class="slider"><label id="parameter-two-label" for="parameter-two">Standard deviation (σ)</label><output id="parameter-two-value" for="parameter-two">1</output><input id="parameter-two" type="range"></div>
+        <div class="slider"><label for="cutoff">Cutoff</label><output id="cutoff-value" for="cutoff">1.65</output><input id="cutoff" type="range"></div>
+        <label for="tail">Shade</label><select id="tail"><option value="right">Right tail</option><option value="left">Left tail</option></select>
+      </div>
+      <figure class="plot">
+        <canvas id="density" role="img" aria-label="Normal probability density with right tail shaded"></canvas>
+        <figcaption class="plot-caption"><span><i aria-hidden="true"></i> <span id="event">P(X ≥ 1.65)</span></span><output id="probability" aria-label="Tail probability">4.95%</output></figcaption>
+        <p class="plot-note" id="plot-note">The plot shows a finite range. The probability includes the full tail.</p>
+      </figure>
+    </div>
+    <noscript><p>Enable JavaScript to use the Distribution Explorer.</p></noscript>
+  </section>
+  <details><summary>LMU Munich courses and workshops</summary><ul class="courses archive"><li><span>Electroencephalography and Event‑Related Potentials Methodology (Lecture + 2 Seminars/week)</span><span>Apr 2026 – Jul 2026</span></li><li><span>Basic Neuro‑cognitive Psychology</span><span>Oct 2025 – Feb 2026</span></li><li><span>Advanced Neuro‑cognitive Psychology</span><span>Oct 2025 – Feb 2026</span></li><li><span>Advanced Functional Neuroanatomy</span><span>Jan 2026</span></li><li><span>Theoretical and Methodological Foundations II &amp; Empirical Work II</span><span>Oct 2025 – Feb 2026</span></li><li><span>Neuro‑Cognitive Methods III – EEG/fMRI</span><span>May 2025 – Jul 2025</span></li><li><span>Debating Club Seminar</span><span>Apr 2025 – Jul 2025</span></li><li><span>Basic Neuro‑cognitive Psychology (Lecture)</span><span>Oct 2024 – Feb 2025</span></li><li><span>Theoretical and Methodological Foundations II (Lecture + Seminar) -EEG project in small groups</span><span>Oct 2024 – Feb 2025</span></li><li><span>Advanced Neuro‑cognitive Psychology</span><span>Oct 2024 – Feb 2025</span></li><li><span>Electroencephalography and Event‑Related Potentials Methodology (Lecture + 2 Seminars/week)</span><span>Oct 2024 – Feb 2025</span></li><li><span>Research Methods in Neurocognitive Psychology</span><span>Apr 2024 – Jul 2024</span></li><li><span>Debating Club Seminar</span><span>Apr 2024 – Jul 2024</span></li><li><span>Computational Modeling and Scientific Programming</span><span>Apr 2024 – Jul 2024</span></li><li><span>Theoretical and Methodological Foundations in Neurocognitive Psychology II -EEG project in small groups</span><span>Oct 2023 – Feb 2024</span></li><li><span>Advanced Neuro‑cognitive Psychology</span><span>Oct 2023 – Feb 2024</span></li><li><span>Electroencephalography and Event‑Related Potentials Methodology (Lecture + 2 Seminars/week)</span><span>Oct 2023 – Feb 2024</span></li><li><span>Research Methods in Neurocognitive Psychology</span><span>Apr 2023 – Jul 2023</span></li><li><span>Computational Modeling and Scientific Programming</span><span>Apr 2023 – Jul 2023</span></li><li><span>Theoretical and Methodological Foundations in Neurocognitive Psychology II -EEG project in small groups</span><span>Oct 2022 – Feb 2023</span></li><li><span>Advanced Neuro‑cognitive Psychology</span><span>Oct 2022 – Feb 2023</span></li><li><span>Electroencephalography and Event‑Related Potentials Methodology (Lecture + 2 Seminars/week)</span><span>Oct 2022 – Feb 2023</span></li><li><span>Research Methods in Neurocognitive Psychology</span><span>Apr 2022 – Jul 2022</span></li><li><span>Computational Modeling and Scientific Programming</span><span>Apr 2022 – Jul 2022</span></li><li><span>Advanced Neuro‑cognitive Psychology</span><span>Oct 2021 – Feb 2022</span></li><li><span>Electroencephalography and Event‑Related Potentials Methodology (Lecture + 2 Seminars/week)</span><span>Oct 2021 – Feb 2022</span></li><li><span>Theoretical and Methodological Foundations in Neurocognitive Psychology II -EEG project in small groups</span><span>Oct 2021 – Feb 2022</span></li><li><span>Research Methods in Neurocognitive Psychology</span><span>Apr 2021 – Jul 2021</span></li><li><span>Computational Modeling and Scientific Programming</span><span>Apr 2021 – Jul 2021</span></li><li><span>Advanced Neuro‑cognitive Psychology (Lecture)</span><span>Nov 2020 – Feb 2021</span></li><li><span>Electroencephalography and Event‑Related Potentials Methodology (Lecture + 2 Seminars/week)</span><span>Nov 2020 – Feb 2021</span></li><li><span>Statistics with R</span><span>Apr 2020 – Jul 2020</span></li><li><span>Hands‑On Tutorial: ERP Data Analysis in FieldTrip for PhD Students and Postdocs</span><span>2 Mar 2020</span></li><li><span>Neuro‑cognitive Methods I (Module P4)</span><span>Oct 2019 – Feb 2020</span></li><li><span>Statistics with R</span><span>Apr 2019 – Jul 2019</span></li><li><span>Workshop: ERP and Oscillatory EEG Analysis with FieldTrip (10h; PhD students &amp; Postdocs)</span><span>11–12 Feb 2019</span></li><li><span>Psychophysics: Methods and Applications (Module 4)</span><span>Oct 2018 – Feb 2019</span></li><li><span>Statistics with R</span><span>Apr 2018 – Jul 2018</span></li><li><span>Psychophysics: Methods and Applications (Module 4)</span><span>Oct 2017 – Feb 2018</span></li><li><span>Hands‑On Tutorial: ERP Data Analysis in FieldTrip (RTG Retreat, Frauenwörth)</span><span>2 Jul 2017</span></li><li><span>EEG FieldTrip Toolbox Tutorial for PhD Students and Postdocs</span><span>23 Aug 2016</span></li></ul></details>
+  <details><summary>Thesis supervision</summary><p>At LMU Munich, I supervised bachelor’s, master’s, and doctoral research on contextual learning, attention, and cognitive control. Topics included eye movements in visual search, EEG measures of attentional control, and spatial learning in virtual reality.</p></details>
+</section>
+<section id="blog" class="section tint" aria-labelledby="blog-title">
+  <div class="wrap">
+    <h2 id="blog-title">Blog</h2>
+    <div class="blog-grid">
+      <article class="blog-post">
+        <p class="kicker">Research</p>
+        <h3>How familiar layouts guide visual search</h3>
+        <p>When the same arrangement of items appears repeatedly, we can learn where a target tends to be. In visual search experiments, that learned association can help us find the target faster. This is called contextual cueing.</p>
+        <p>What happens when the surrounding items stay the same but the target moves? That is one question behind my work on how memory guides attention.</p>
+        <a href="#projects">Read about the research project</a>
+      </article>
+      <article class="blog-post">
+        <p class="kicker">Teaching</p>
+        <h3>What does a tail probability show?</h3>
+        <p>A tail probability measures the area under a probability density curve on one side of a cutoff. In the Distribution Explorer, try a standard Normal distribution with a cutoff of zero. Each side contains 50% of the probability.</p>
+        <p>Now move the cutoff to the right. Watch the right tail shrink while the left tail grows.</p>
+        <a href="#distribution-explorer">Try the Distribution Explorer</a>
+      </article>
+      <article class="blog-post placeholder">
+        <h3>Lab updates</h3>
+        <p>Posts to come.</p>
+      </article>
+      <article class="blog-post placeholder">
+        <h3>Conference notes</h3>
+        <p>Posts to come.</p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><div><h2>Contact</h2><p>Chair of Cognitive Psychology · Trier University<br>Universitätsring 15, 54296 Trier, Germany</p></div><a href="mailto:zinchenko@uni-trier.de">zinchenko@uni-trier.de</a></div></footer>
 </body>
 </html>
