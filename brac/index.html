@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRAC Monitor | Artyom Zinchenko</title>
+<meta name="description" content="A searchable bibliography of published research that explicitly develops, tests or applies the Binding and Retrieval in Action Control framework.">
+<link rel="stylesheet" href="../style.css?v=4">
+<script src="../contextual-cueing/monitor.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../#home">Artyom Zinchenko</a>
+    <nav aria-label="Main navigation">
+      <a href="../#home">Home</a><a href="../#cv">CV</a><a href="../#projects">Projects</a><a href="../#publications">Publications</a><a href="../#teaching">Teaching</a><a href="../contextual-cueing/">CC Monitor</a><a href="./" aria-current="page">BRAC Monitor</a><a href="../#blog">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="section wrap">
+  <h1>BRAC Monitor</h1>
+  <p class="intro monitor-intro">Published research on Binding and Retrieval in Action Control (BRAC), the framework developed by Christian Frings and colleagues. It distinguishes how features of an action episode are bound together from how a repeated feature retrieves that episode.</p>
+  <p class="muted" id="monitor-status">Loading the list…</p>
+
+  <div class="monitor-controls" hidden id="monitor-controls">
+    <label for="monitor-search">Search authors, titles, journals or years</label>
+    <input id="monitor-search" type="search" placeholder="e.g. partial repetition, event files, Frings" autocomplete="off">
+    <div class="monitor-row">
+      <div>
+        <label for="monitor-topic">Topic</label>
+        <select id="monitor-topic"><option value="">All topics</option></select>
+      </div>
+      <div>
+        <label for="monitor-sort">Order</label>
+        <select id="monitor-sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+      </div>
+    </div>
+    <p class="muted" id="monitor-count" aria-live="polite"></p>
+  </div>
+
+  <div id="monitor-list"></div>
+  <noscript><p>Enable JavaScript to view the list.</p></noscript>
+
+  <details class="monitor-method">
+    <summary>How this list is compiled</summary>
+    <p>The bibliography includes published journal papers that introduce, develop, test, or substantively apply BRAC. Studies of partial repetition costs, event files, or feature binding qualify when the paper explicitly uses the BRAC framework. A paper can discuss both BRAC and the Theory of Event Coding (TEC) if BRAC is part of its account.</p>
+    <p>Candidate sources included the <a href="https://www.brac-psy.de/sites/publications.html">BRAC research unit’s publication list</a>, <a href="https://www.uni-trier.de/en/universitaet/fachbereiche-faecher/fachbereich-i/faecher-und-institute/psychologie/professuren/cognitive-psychology/team-alt/christian-frings">Christian Frings’ Trier bibliography</a>, the <a href="https://doi.org/10.5334/joc.253"><i>Journal of Cognition</i> special collection</a>, and targeted searches of journal and PubMed records. Each entry links to its DOI. Coverage depends on searchable abstracts and full texts.</p>
+    <p><a href="https://doi.org/10.1016/j.tics.2020.02.004">Frings et al. (2020)</a> introduced the framework in <i>Trends in Cognitive Sciences</i>. The list also includes verified early uses of BRAC.</p>
+    <p>Missing a study, or found an error? <a href="mailto:zinchenko@uni-trier.de?subject=BRAC%20Monitor">Let me know</a>.</p>
+  </details>
+</main>
+<footer><div class="wrap footer-inner"><div><h2>Contact</h2><p>Chair of Cognitive Psychology · Trier University<br>Universitätsring 15, 54296 Trier, Germany</p></div><a href="mailto:zinchenko@uni-trier.de">zinchenko@uni-trier.de</a></div></footer>
+</body>
+</html>
