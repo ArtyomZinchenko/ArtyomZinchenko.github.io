@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BRAC Monitor | Artyom Zinchenko</title>
-<meta name="description" content="A searchable bibliography of published research that explicitly develops, tests or applies the Binding and Retrieval in Action Control framework.">
+<meta name="description" content="A searchable bibliography of Binding and Retrieval in Action Control research, with an option to include papers on the Theory of Event Coding.">
 <link rel="stylesheet" href="../style.css?v=4">
-<script src="../contextual-cueing/monitor.js" defer></script>
+<script src="../contextual-cueing/monitor.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +26,7 @@
   <div class="monitor-controls" hidden id="monitor-controls">
     <label for="monitor-search">Search authors, titles, journals or years</label>
     <input id="monitor-search" type="search" placeholder="e.g. partial repetition, event files, Frings" autocomplete="off">
+    <label><input id="monitor-include-tec" type="checkbox"> Include TEC studies</label>
     <div class="monitor-row">
       <div>
         <label for="monitor-topic">Topic</label>
@@ -44,9 +45,10 @@
 
   <details class="monitor-method">
     <summary>How this list is compiled</summary>
-    <p>The bibliography includes published journal papers that introduce, develop, test, or substantively apply BRAC. Studies of partial repetition costs, event files, or feature binding qualify when the paper explicitly uses the BRAC framework. A paper can discuss both BRAC and the Theory of Event Coding (TEC) if BRAC is part of its account.</p>
+    <p>The default view includes journal papers that explicitly develop, test, or apply BRAC. Select <strong>Include TEC studies</strong> to add papers that develop, test, or apply Hommel and colleagues’ Theory of Event Coding. Papers that substantively use both frameworks appear once in the default view.</p>
     <p>Candidate sources included the <a href="https://www.brac-psy.de/sites/publications.html">BRAC research unit’s publication list</a>, <a href="https://www.uni-trier.de/en/universitaet/fachbereiche-faecher/fachbereich-i/faecher-und-institute/psychologie/professuren/cognitive-psychology/team-alt/christian-frings">Christian Frings’ Trier bibliography</a>, the <a href="https://doi.org/10.5334/joc.253"><i>Journal of Cognition</i> special collection</a>, and targeted searches of journal and PubMed records. Each entry links to its DOI. Coverage depends on searchable abstracts and full texts.</p>
     <p><a href="https://doi.org/10.1016/j.tics.2020.02.004">Frings et al. (2020)</a> introduced the framework in <i>Trends in Cognitive Sciences</i>. The list also includes verified early uses of BRAC.</p>
+    <p><a href="https://doi.org/10.1017/S0140525X01000103">Hommel et al. (2001)</a> introduced TEC in <i>Behavioral and Brain Sciences</i>. The TEC search used <a href="https://www.bernhard-hommel.eu/en/articles">Hommel’s publication list</a>, later framework updates, and studies of event files, action effects, and joint action. The list also includes Hommel’s earlier event-file experiments that helped establish TEC.</p>
     <p>Missing a study, or found an error? <a href="mailto:zinchenko@uni-trier.de?subject=BRAC%20Monitor">Let me know</a>.</p>
   </details>
 </main>
