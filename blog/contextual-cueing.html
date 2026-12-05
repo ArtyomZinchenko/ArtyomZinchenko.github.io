@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How familiar layouts guide visual search | Artyom Zinchenko</title>
+<meta name="description" content="An introduction to contextual cueing, the classic Chun and Jiang (1998) task, and a ten-trial interactive visual search demo.">
+<link rel="stylesheet" href="../style.css?v=4">
+<style>
+  .post { max-width: 46rem; margin-inline: auto }
+  .post-header { margin-bottom: 2rem }
+  .post-header h1 { font-size: clamp(2rem, 5vw, 3rem); max-width: 18ch; margin-bottom: 1rem }
+  .post-lead { font-size: 1.15rem; color: var(--muted) }
+  .post section + section { margin-top: 2rem }
+  .post h2 { font-size: 1.45rem; letter-spacing: -.02em }
+  .post li + li { margin-top: .55rem }
+  .post .takeaway { padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--wash); border-radius: 0 .4rem .4rem 0 }
+  .post .references { font-size: .88rem; color: var(--muted); overflow-wrap: anywhere }
+  .post .references h2 { font-size: 1rem }
+  .search-demo { border: 1px solid var(--line); background: white; border-radius: .65rem; padding: clamp(1rem, 3vw, 1.5rem); margin-top: 2.5rem }
+  .search-demo:focus { outline-offset: 5px }
+  .search-demo .kicker { margin-bottom: .35rem }
+  .search-demo .demo-heading { font-size: 1.6rem }
+  .demo-instructions { font-size: .95rem }
+  .direction-guide { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin: .8rem 0 1rem }
+  .direction-guide span { display: inline-flex; gap: .55rem; align-items: center }
+  .direction-guide svg { width: 30px; height: 30px; flex-shrink: 0; color: var(--ink) }
+  kbd { font: inherit; background: var(--wash); border: 1px solid var(--line); border-radius: .25rem; padding: 0 .35rem }
+  .demo-topline { display: flex; gap: 1rem; justify-content: space-between; align-items: center; font-size: .9rem; color: var(--muted) }
+  .demo-progress { width: 100%; height: .4rem; display: block; margin: .5rem 0 1rem; accent-color: var(--accent) }
+  .demo-board { position: relative; border: 1px solid var(--line); border-radius: .4rem; background: var(--paper); overflow: hidden }
+  .search-array { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; color: var(--ink) }
+  .board-message { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 1.5rem; background: var(--wash) }
+  .board-message p { max-width: 28rem; margin: 0 auto }
+  .board-message strong { display: block; font-size: 1.3rem; margin-bottom: .5rem; color: var(--accent-deep) }
+  .demo-status { min-height: 3.3em; margin: .8rem 0 .5rem; font-size: .95rem }
+  .demo-actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center }
+  .search-demo button { font: inherit; font-size: .95rem; font-weight: 650; min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--accent); border-radius: .35rem; background: white; color: var(--accent-deep); cursor: pointer; touch-action: manipulation }
+  .search-demo button:hover:enabled { background: var(--wash) }
+  .search-demo button.primary { color: white; background: var(--accent) }
+  .search-demo button.primary:hover { background: var(--accent-deep) }
+  .search-demo button:disabled { opacity: .45; cursor: default }
+  .demo-note { margin: 1rem 0 0; font-size: .88rem; color: var(--muted) }
+  @media (max-width: 420px) { .demo-actions button { padding-inline: .75rem } .demo-topline { font-size: .82rem } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html#home">Artyom Zinchenko</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#home">Home</a><a href="../index.html#cv">CV</a><a href="../index.html#projects">Projects</a><a href="../index.html#publications">Publications</a><a href="../index.html#teaching">Teaching</a><a href="../contextual-cueing/">CC Monitor</a><a href="../brac/">BRAC Monitor</a><a href="../index.html#blog">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="section wrap">
+  <article class="post" aria-labelledby="post-title">
+    <a class="back-link" href="../index.html#blog">← Back to the blog</a>
+    <header class="post-header">
+      <p class="kicker">Memory &amp; attention</p>
+      <h1 id="post-title">How familiar layouts guide visual search</h1>
+      <p class="post-lead">Contextual cueing shows how learning the arrangement of objects can help us find what we are looking for.</p>
+      <p class="muted">By Artyom Zinchenko</p>
+    </header>
+
+    <section aria-labelledby="context-title">
+      <h2 id="context-title">A familiar scene gives you a head start</h2>
+      <p>Think of looking for a mug in your kitchen. The surrounding objects offer clues about where to look. A laboratory task strips this everyday idea down to a simple question: can a repeated arrangement of otherwise meaningless shapes help us find a target?</p>
+      <p>In 1998, Marvin Chun and Yuhong Jiang introduced <a href="https://doi.org/10.1006/cogp.1998.0681">contextual cueing</a>. People became faster at finding a target in repeated search layouts than in new layouts. They had learned an association between the surrounding arrangement, the <em>context</em>, and the target's location.</p>
+    </section>
+
+    <section aria-labelledby="task-title">
+      <h2 id="task-title">What do people do in the task?</h2>
+      <p>On each trial, participants search for one sideways <strong>T</strong> among rotated <strong>L</strong>s. Once they find it, they press a key to report whether the T points left or right, as quickly and accurately as possible.</p>
+      <ul>
+        <li><strong>Repeated layouts:</strong> the same arrangement returns across blocks, with the target in the same location. Its left or right orientation can change, so the layout does not tell you which response to make.</li>
+        <li><strong>New layouts:</strong> the distractor arrangement changes. Target locations are controlled so that simply seeing a target position more often cannot explain the advantage for repeated layouts.</li>
+      </ul>
+      <p>Participants are usually asked to search, without being instructed to memorize the layouts. Researchers measure response times and accuracy over many trials.</p>
+    </section>
+
+    <section aria-labelledby="finding-title">
+      <h2 id="finding-title">What is usually found?</h2>
+      <p>With practice, search gets faster overall. The key finding is an <strong>additional advantage for repeated layouts</strong>. That difference in response time between new and repeated layouts is the contextual cueing effect.</p>
+      <p>In Chun and Jiang's original study, participants benefited from repeated layouts even though they performed at chance when asked to recognize them. This suggested that memory could guide attention without conscious recognition. Later work has also found <a href="https://doi.org/10.3389/fnhum.2012.00272">explicit knowledge of some repeated layouts</a>, so contextual cueing should not automatically be equated with complete unawareness.</p>
+      <p class="takeaway">The central idea is simple: experience with a layout can help prioritize where we search next.</p>
+    </section>
+
+    <section class="references" aria-labelledby="references-title">
+      <h2 id="references-title">References</h2>
+      <p>Chun, M. M., &amp; Jiang, Y. (1998). Contextual cueing: Implicit learning and memory of visual context guides spatial attention. <em>Cognitive Psychology, 36</em>(1), 28–71. <a href="https://doi.org/10.1006/cogp.1998.0681">doi:10.1006/cogp.1998.0681</a></p>
+      <p>Geyer, T., Baumgartner, F., Müller, H. J., &amp; Pollmann, S. (2012). Medial temporal lobe-dependent repetition suppression and enhancement due to implicit vs. explicit processing of individual repeated search displays. <em>Frontiers in Human Neuroscience, 6</em>, 272. <a href="https://doi.org/10.3389/fnhum.2012.00272">doi:10.3389/fnhum.2012.00272</a></p>
+      <p>Explore more studies in the <a href="../contextual-cueing/">Contextual Cueing Monitor</a>.</p>
+    </section>
+
+    <section class="search-demo" id="search-demo" tabindex="0" aria-labelledby="demo-title" aria-describedby="demo-instructions demo-note">
+      <p class="kicker">Try the task · 10 trials</p>
+      <h2 class="demo-heading" id="demo-title">Find the T among the Ls</h2>
+      <p class="demo-instructions" id="demo-instructions">Find the single T. Press the <kbd>←</kbd> left arrow key when its stem points left, or the <kbd>→</kbd> right arrow key when its stem points right. You can also tap the buttons below. The direction examples show what to look for.</p>
+      <div class="direction-guide" aria-label="Response examples">
+        <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 6 V26 M26 16 H6" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>Stem left: <kbd>←</kbd></span></span>
+        <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6 V26 M6 16 H26" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>Stem right: <kbd>→</kbd></span></span>
+      </div>
+      <div class="demo-topline"><span id="trial-label">Ready for 10 trials</span><span id="score-label">0 correct</span></div>
+      <progress class="demo-progress" id="demo-progress" value="0" max="10" aria-label="Trials completed">0 of 10</progress>
+      <div class="demo-board">
+        <svg class="search-array" id="search-array" viewBox="0 0 600 360" role="img" aria-label="Visual search display: find the one sideways T among eleven rotated Ls." aria-describedby="demo-instructions"></svg>
+        <div class="board-message" id="board-message"><p><strong>A small search challenge</strong>One T, eleven Ls. Take a moment to learn the two response directions, then start.</p></div>
+      </div>
+      <p class="demo-status" id="demo-status" role="status" aria-live="polite" aria-atomic="true">Select Start to show the first layout.</p>
+      <div class="demo-actions">
+        <button class="primary" type="button" id="start-demo">Start 10 trials</button>
+        <button type="button" id="respond-left" disabled>← Stem left</button>
+        <button type="button" id="respond-right" disabled>Stem right →</button>
+      </div>
+      <p class="demo-note" id="demo-note">This short demo illustrates the visual search task. Each trial uses a newly randomized layout, so it does not measure contextual cueing. A full experiment compares repeated and new layouts over many more trials. Your score stays on this page and is not saved or sent anywhere.</p>
+      <noscript><p>Enable JavaScript to run the interactive demo.</p></noscript>
+    </section>
+  </article>
+</main>
+<footer><div class="wrap footer-inner"><div><h2>Contact</h2><p>Chair of Cognitive Psychology · Trier University<br>Universitätsring 15, 54296 Trier, Germany</p></div><a href="mailto:zinchenko@uni-trier.de">zinchenko@uni-trier.de</a></div></footer>
+<script>
+(() => {
+  'use strict';
+  const demo = document.getElementById('search-demo');
+  const array = document.getElementById('search-array');
+  const overlay = document.getElementById('board-message');
+  const status = document.getElementById('demo-status');
+  const trialLabel = document.getElementById('trial-label');
+  const scoreLabel = document.getElementById('score-label');
+  const progress = document.getElementById('demo-progress');
+  const start = document.getElementById('start-demo');
+  const left = document.getElementById('respond-left');
+  const right = document.getElementById('respond-right');
+  const total = 10;
+  const ns = 'http://www.w3.org/2000/svg';
+  let trial = 0;
+  let correct = 0;
+  let accepting = false;
+  let directions = [];
+  let feedbackTimer = null;
+
+  function shuffle(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+
+  function setResponses(enabled) {
+    accepting = enabled;
+    left.disabled = !enabled;
+    right.disabled = !enabled;
+  }
+
+  function drawTrial() {
+    array.replaceChildren();
+    const cells = shuffle(Array.from({ length: 24 }, (_, i) => i)).slice(0, 12);
+    cells.forEach((cell, index) => {
+      const x = 60 + (cell % 6) * 96 + (Math.random() - .5) * 24;
+      const y = 45 + Math.floor(cell / 6) * 90 + (Math.random() - .5) * 20;
+      const item = document.createElementNS(ns, 'path');
+      const isTarget = index === 0;
+      const direction = directions[trial];
+      item.setAttribute('d', isTarget
+        ? (direction === 'left' ? 'M14 -14 V14 M14 0 H-14' : 'M-14 -14 V14 M-14 0 H14')
+        : 'M-14 -14 V14 H14');
+      const angle = isTarget ? 0 : Math.floor(Math.random() * 4) * 90;
+      item.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`);
+      item.setAttribute('fill', 'none');
+      item.setAttribute('stroke', 'currentColor');
+      item.setAttribute('stroke-width', '3');
+      item.setAttribute('stroke-linecap', 'square');
+      array.append(item);
+    });
+    overlay.hidden = true;
+    trialLabel.textContent = `Trial ${trial + 1} of ${total}`;
+    status.textContent = 'Find the T. Which way does its stem point?';
+    setResponses(true);
+  }
+
+  function finish() {
+    setResponses(false);
+    array.replaceChildren();
+    overlay.replaceChildren();
+    const message = document.createElement('p');
+    const title = document.createElement('strong');
+    title.textContent = 'All 10 trials complete';
+    message.append(title, `${correct} of ${total} correct. You have tried the search task used to study contextual cueing.`);
+    overlay.append(message);
+    overlay.hidden = false;
+    trialLabel.textContent = `${total} of ${total} completed`;
+    status.textContent = `Finished: ${correct} of ${total} correct. To test contextual cueing, we would also need repeated layouts and more practice.`;
+    start.textContent = 'Try 10 more trials';
+    start.hidden = false;
+    start.focus({ preventScroll: true });
+  }
+
+  function respond(direction) {
+    if (!accepting) return;
+    setResponses(false);
+    const expected = directions[trial];
+    const wasCorrect = direction === expected;
+    if (wasCorrect) correct++;
+    trial++;
+    progress.value = trial;
+    progress.textContent = `${trial} of ${total}`;
+    scoreLabel.textContent = `${correct} correct`;
+    status.textContent = wasCorrect ? 'Correct.' : `The T's stem pointed ${expected}.`;
+    // Keep keyboard focus in the demo when a response button becomes disabled.
+    demo.focus({ preventScroll: true });
+    feedbackTimer = window.setTimeout(() => {
+      feedbackTimer = null;
+      if (trial === total) finish();
+      else drawTrial();
+    }, 750);
+  }
+
+  start.addEventListener('click', () => {
+    window.clearTimeout(feedbackTimer);
+    trial = 0;
+    correct = 0;
+    progress.value = 0;
+    progress.textContent = '0 of 10';
+    scoreLabel.textContent = '0 correct';
+    // Five left and five right targets, in a fresh random order for each run.
+    directions = shuffle(Array.from({ length: total }, (_, i) => i < total / 2 ? 'left' : 'right'));
+    start.hidden = true;
+    drawTrial();
+    demo.focus({ preventScroll: true });
+  });
+  left.addEventListener('click', () => respond('left'));
+  right.addEventListener('click', () => respond('right'));
+  demo.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (start.hidden) event.preventDefault();
+    if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    respond(event.key === 'ArrowLeft' ? 'left' : 'right');
+  });
+})();
+</script>
+</body>
+</html>
